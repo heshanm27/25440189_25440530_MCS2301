@@ -1,0 +1,51 @@
+(* MiniLang Grammar in EBNF
+ * Group: 25440189 (B.D.H Madhuranga) & 25440530 (T. Y Hettikankanama)
+ * Variant: d1 = 9, d2 = 0
+ *   - Rule 1: '^' is left-associative (d1 = 9 is odd)
+ *   - Construct A (d1 = 9): Comparisons '<=' and '!=' (non-associative)
+ *   - Construct B (d2 = 0): Unary minus '-' (tighter than '*' '/', looser than '^')
+ *)
+
+Program    ::= Expr ;
+
+Expr       ::= 'let' IDENT '=' Expr 'in' Expr
+             | 'let' 'fun' IDENT '(' IDENT ')' '=' Expr 'in' Expr
+             | 'if' Expr 'then' Expr 'else' Expr
+             | OrExpr ;
+
+OrExpr     ::= OrExpr 'or' AndExpr
+             | AndExpr ;
+
+AndExpr    ::= AndExpr 'and' NotExpr
+             | NotExpr ;
+
+NotExpr    ::= 'not' NotExpr
+             | CompExpr ;
+
+CompExpr   ::= AddExpr ( '<' | '==' | '<=' | '!=' ) AddExpr
+             | AddExpr ;
+
+AddExpr    ::= AddExpr ( '+' | '-' ) MulExpr
+             | MulExpr ;
+
+MulExpr    ::= MulExpr ( '*' | '/' ) UnaryExpr
+             | UnaryExpr ;
+
+UnaryExpr  ::= '-' UnaryExpr
+             | PowExpr ;
+
+PowExpr    ::= PowExpr '^' Primary
+             | Primary ;
+
+Primary    ::= INT
+             | 'true'
+             | 'false'
+             | IDENT '(' Expr ')'
+             | IDENT
+             | '(' Expr ')' ;
+
+(* Lexical rules; keywords are reserved and cannot be used as IDENT *)
+INT        ::= DIGIT { DIGIT } ;
+IDENT      ::= LETTER { LETTER | DIGIT | '_' } ;
+LETTER     ::= 'a'..'z' | 'A'..'Z' ;
+DIGIT      ::= '0'..'9' ;
