@@ -15,7 +15,6 @@
 
 ## Links
 
-- **GitHub Repository:** `https://github.com/<your-username>/25440189_25440530_MCS2301` *(replace before final submission)*
 - **Unlisted YouTube Video:** `https://youtu.be/<YOUR_VIDEO_ID>` *(replace before final submission)*
 
 ## Requirements
